@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Mensaje</title>
+
+<style>
+body{
+    margin:0;
+    background:black;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    flex-direction:column;
+    font-family:"Times New Roman", Times, serif;
+}
+
+#texto{
+    color:white;
+    font-size:60px;
+    text-align:center;
+    padding:20px;
+}
+
+img{
+    width:350px;
+    margin-top:20px;
+    display:none;
+}
+</style>
+
+</head>
+
+<body>
+
+<div id="texto"></div>
+<img id="foto" src="minion.jpg">
+
+<script>
+
+const texto = document.getElementById("texto");
+const foto = document.getElementById("foto");
+
+const mensajes = [
+"Estaba webeando y no tenia sueño",
+"Solo queria decirte queeeeeeeee",
+];
+
+let i = 0;
+
+function mostrar(){
+
+    if(i < mensajes.length){
+        texto.innerText = mensajes[i];
+        i++;
+        setTimeout(mostrar, 2500);
+    } else {
+        // 🔥 aquí se queda fijo TODO
+        texto.innerHTML = "Soy mas alto q tu<br><br>Tu:";
+        foto.style.display = "block";
+    }
+
+}
+
+mostrar();
+
+</script>
+
+</body>
+</html>
